@@ -95,9 +95,14 @@ function App() {
   };
 
   // Search todos
-  const filteredTodos = todos.filter((todo) =>
-    todo.title.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredTodos = todos.filter((todo) => {
+    const query = search.toLowerCase();
+
+    return (
+      todo.title.toLowerCase().includes(query) ||
+      (todo.description || "").toLowerCase().includes(query)
+    );
+  });
 
   const closeModal = () => {
     setIsModalOpen(false);
